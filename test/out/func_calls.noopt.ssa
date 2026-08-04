@@ -1,0 +1,114 @@
+===== COMPILER STARTED =====
+Step 0: 读取输入（从 stdin）
+Input length: 129
+Step 1: 词法/语法分析
+Step 1: 分析完成
+Step 2: 语义分析
+Step 2: 语义分析通过
+Step 3: IR 生成
+Step 3: IR 生成完成，函数数=2
+========== IR (before opt) ==========
+func add(a, b):
+  t0 = load(a)
+  t1 = load(b)
+  t2 = t0 add t1
+  return t2
+
+func main():
+  t0 = 10
+  store(x__v0) = t0
+  t1 = 20
+  store(y__v1) = t1
+  t2 = load(x__v0)
+  t3 = load(y__v1)
+  t4 = call add(t2, t3)
+  store(z__v2) = t4
+  t5 = load(z__v2)
+  return t5
+
+=====================================
+Step 4: IR 优化 (未启用)
+SSA: converting program to SSA
+SSA: converting add to SSA
+SSA: inserting phi functions for add
+SSA: inserted phi functions
+SSA: renaming variables for add
+SSA: renamed 3 variables
+SSA: converting main to SSA
+SSA: inserting phi functions for main
+SSA: inserted phi functions
+SSA: renaming variables for main
+SSA: renamed 5 variables
+Regalloc: allocating program
+Regalloc: allocating add
+Regalloc: 1 blocks
+Regalloc: liveness analysis done
+Regalloc: interference graph with 3 nodes
+Regalloc: coloring done
+Regalloc: color_map has 3 entries
+  t1 -> a0
+  t3 -> a0
+  t2 -> a1
+Regalloc: allocating main
+Regalloc: 1 blocks
+Regalloc: liveness analysis done
+Regalloc: interference graph with 5 nodes
+Regalloc: coloring done
+Regalloc: color_map has 5 entries
+  t4 -> a0
+  t1 -> a0
+  t5 -> a0
+  t3 -> a1
+  t2 -> a2
+Step 5: 生成 RISC-V 汇编
+Step 5: 汇编生成完成，长度=746
+.text
+.globl add
+add:
+  addi sp, sp, -28
+  sw ra, 28(sp)
+  lw a0, -24(sp)
+  sw a0, -8(sp)
+  lw a0, -20(sp)
+  sw a0, -12(sp)
+  lw a0, -8(sp)
+  mv a1, a0
+  lw a0, -12(sp)
+  add a0, a0, a1
+  sw a0, -16(sp)
+  lw ra, 28(sp)
+  addi sp, sp, 28
+  lw a0, -16(sp)
+  ret
+.globl main
+main:
+  addi sp, sp, -36
+  sw ra, 36(sp)
+  li a0, 10
+  sw a0, -8(sp)
+  lw a0, -8(sp)
+  sw a0, -32(sp)
+  li a0, 20
+  sw a0, -12(sp)
+  lw a0, -12(sp)
+  sw a0, -28(sp)
+  lw a0, -32(sp)
+  sw a0, -16(sp)
+  lw a0, -28(sp)
+  sw a0, -20(sp)
+  sw ra, 0(sp)
+  lw a0, -12(sp)
+  mv a0, a0
+  lw a0, -16(sp)
+  mv a1, a0
+  call add
+  lw ra, 0(sp)
+  sw a0, -20(sp)
+  lw a0, -20(sp)
+  sw a0, -24(sp)
+  lw a0, -24(sp)
+  sw a0, -24(sp)
+  lw ra, 36(sp)
+  addi sp, sp, 36
+  lw a0, -24(sp)
+  ret

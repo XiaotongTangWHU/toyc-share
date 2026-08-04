@@ -1,0 +1,13 @@
+//验证 continue 仅允许出现在循环内的规则
+int main() {
+    int x = 0;
+    int y = 0;
+    while (x < 5) {
+        x = x + 1;
+        if (x == 3) {
+            continue;
+        }
+        y = y + 1;
+    }
+    return y;
+}

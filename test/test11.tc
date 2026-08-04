@@ -1,0 +1,11 @@
+//通过（语法语义层面合规，短路逻辑运行时不会执行 b/a，不属于编译期语义错误）
+
+int main() {
+    int a = 0;
+    int b = 1;
+    if (a && (b / a)) {
+        return 1;
+    } else {
+        return 0;
+    }
+}

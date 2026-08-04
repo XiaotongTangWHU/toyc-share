@@ -1,0 +1,6 @@
+int x = 10;
+int main() {
+    int y = 5;
+    x = x + y;
+    return x;
+}

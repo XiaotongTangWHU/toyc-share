@@ -1,0 +1,108 @@
+===== COMPILER STARTED =====
+Step 0: 读取输入（从 stdin）
+Input length: 130
+Step 1: 词法/语法分析
+Step 1: 分析完成
+Step 2: 语义分析
+Step 2: 语义分析通过
+Step 3: IR 生成
+Step 3: IR 生成完成，函数数=1
+========== IR (before opt) ==========
+func main():
+  t0 = 0
+  store(i__v0) = t0
+main__while_cond0:
+  t1 = load(i__v0)
+  t2 = 2
+  t3 = t1 lt t2
+  if t3 == 0 goto main__while_end1
+  t4 = 2
+  t5 = 3
+  t6 = t4 add t5
+  store(t__v1) = t6
+  t7 = load(i__v0)
+  t8 = 1
+  t9 = t7 add t8
+  store(i__v0) = t9
+  jump main__while_cond0
+main__while_end1:
+  t10 = 0
+  return t10
+
+=====================================
+Step 4: IR 优化 (未启用)
+SSA: converting program to SSA
+SSA: converting main to SSA
+SSA: inserting phi functions for main
+SSA: inserted phi functions
+SSA: renaming variables for main
+SSA: renamed 11 variables
+Regalloc: allocating program
+Regalloc: allocating main
+Regalloc: 3 blocks
+Regalloc: liveness analysis done
+Regalloc: interference graph with 11 nodes
+Regalloc: coloring done
+Regalloc: color_map has 11 entries
+  t4 -> a0
+  t6 -> a0
+  t8 -> a0
+  t1 -> a0
+  t5 -> a1
+  t3 -> a0
+  t10 -> a0
+  t11 -> a0
+  t9 -> a1
+  t7 -> a0
+  t2 -> a1
+Step 5: 生成 RISC-V 汇编
+Step 5: 汇编生成完成，长度=759
+.text
+.globl main
+main:
+  addi sp, sp, -60
+  sw ra, 60(sp)
+  li a0, 0
+  sw a0, -8(sp)
+  lw a0, -8(sp)
+  sw a0, -56(sp)
+  lw a0, -56(sp)
+  sw a0, -12(sp)
+  li a0, 2
+  sw a0, -16(sp)
+  lw a0, -12(sp)
+  mv a1, a0
+  lw a0, -16(sp)
+  slt a0, a1, a0
+  sw a0, -20(sp)
+  lw a0, -20(sp)
+  beqz a0, main__while_end1
+  li a0, 2
+  sw a0, -24(sp)
+  li a0, 3
+  sw a0, -28(sp)
+  lw a0, -24(sp)
+  mv a1, a0
+  lw a0, -28(sp)
+  add a0, a0, a1
+  sw a0, -32(sp)
+  lw a0, -32(sp)
+  sw a0, -52(sp)
+  lw a0, -56(sp)
+  sw a0, -36(sp)
+  li a0, 1
+  sw a0, -40(sp)
+  lw a0, -36(sp)
+  mv a1, a0
+  lw a0, -40(sp)
+  add a0, a0, a1
+  sw a0, -44(sp)
+  lw a0, -44(sp)
+  sw a0, -56(sp)
+  j main__while_cond0
+  li a0, 0
+  sw a0, -48(sp)
+  lw ra, 60(sp)
+  addi sp, sp, 60
+  lw a0, -48(sp)
+  ret

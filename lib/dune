@@ -1,0 +1,6 @@
+(library
+  (name toyc)
+  (modules ast lexer parser symbol semant ir irgen codegen opt regalloc ssa))
+(ocamllex lexer)
+(menhir
+  (modules parser))

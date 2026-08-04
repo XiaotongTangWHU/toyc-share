@@ -1,0 +1,6 @@
+int main() {
+    return 0;
+}
+//存在合法 int main() 无参主函数，符合 ToyC main 函数规范；
+//函数返回类型为 int，唯一执行路径存在 return 0 返回 int 值，满足 int 函数全路径 return 要求；
+//无变量、函数重名、类型错误、作用域违规等语义问题。

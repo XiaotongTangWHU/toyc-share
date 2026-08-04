@@ -1,0 +1,92 @@
+File "lib/parser.mly", line 25, characters 0-9:
+Warning: the precedence level assigned to ELSE is never useful.
+File "lib/parser.mly", line 26, characters 0-9:
+Warning: the precedence level assigned to IF is never useful.
+Warning: one state has shift/reduce conflicts.
+Warning: one shift/reduce conflict was arbitrarily resolved.
+===== COMPILER STARTED =====
+Step 0: 读取输入（从 stdin）
+Input length: 82
+Step 1: 词法/语法分析
+Step 1: 分析完成
+Step 2: 语义分析
+Step 2: 语义分析通过
+Step 3: IR 生成
+Step 3: IR 生成完成，函数数=1
+========== IR (before opt) ==========
+func main():
+  t0 = 1
+  store(a__v0) = t0
+  t1 = 2
+  store(b__v1) = t1
+  t2 = load(a__v0)
+  t3 = load(b__v1)
+  t4 = 3
+  t5 = t3 mul t4
+  t6 = t2 add t5
+  store(c__v2) = t6
+  t7 = load(c__v2)
+  return t7
+
+=====================================
+Step 4: IR 优化 (未启用)
+SSA: converting program to SSA
+SSA: converting main to SSA
+SSA: inserting phi functions for main
+SSA: inserted phi functions
+SSA: renaming variables for main
+SSA: renamed 8 variables
+Regalloc: allocating program
+Regalloc: allocating main
+Regalloc: 1 blocks
+Regalloc: liveness analysis done
+Regalloc: interference graph with 8 nodes
+Regalloc: coloring done
+Regalloc: color_map has 8 entries
+  t4 -> a0
+  t6 -> a0
+  t8 -> a0
+  t1 -> a0
+  t5 -> a1
+  t3 -> a2
+  t7 -> a0
+  t2 -> a0
+Step 5: 生成 RISC-V 汇编
+Step 5: 汇编生成完成，长度=562
+.text
+.globl main
+main:
+  addi sp, sp, -48
+  sw ra, 48(sp)
+  li a0, 1
+  sw a0, -8(sp)
+  lw a0, -8(sp)
+  sw a0, -44(sp)
+  li a0, 2
+  sw a0, -12(sp)
+  lw a0, -12(sp)
+  sw a0, -40(sp)
+  lw a0, -44(sp)
+  sw a0, -16(sp)
+  lw a0, -40(sp)
+  sw a0, -20(sp)
+  li a0, 3
+  sw a0, -24(sp)
+  lw a0, -20(sp)
+  mv a1, a0
+  lw a0, -24(sp)
+  mul a0, a1, a0
+  sw a0, -28(sp)
+  lw a0, -16(sp)
+  mv a1, a0
+  lw a0, -28(sp)
+  add a0, a0, a1
+  sw a0, -32(sp)
+  lw a0, -32(sp)
+  sw a0, -36(sp)
+  lw a0, -36(sp)
+  sw a0, -36(sp)
+  lw ra, 48(sp)
+  addi sp, sp, 48
+  lw a0, -36(sp)
+  ret

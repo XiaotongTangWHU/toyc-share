@@ -1,0 +1,130 @@
+===== COMPILER STARTED =====
+Step 0: 读取输入（从 stdin）
+Input length: 196
+Step 1: 词法/语法分析
+Step 1: 分析完成
+Step 2: 语义分析
+Step 2: 语义分析通过
+Step 3: IR 生成
+Step 3: IR 生成完成，函数数=1
+========== IR (before opt) ==========
+func main():
+  t0 = 0
+  store(x__v0) = t0
+  t1 = 1
+  store(a__v1) = t1
+  t2 = 2
+  store(b__v2) = t2
+  t3 = load(a__v1)
+  t4 = load(b__v2)
+  t5 = 3
+  t6 = t4 mul t5
+  t7 = t3 add t6
+  store(cond__v3) = t7
+  t8 = load(cond__v3)
+  t9 = 0
+  t10 = t8 ne t9
+  if t10 == 0 goto main__else0
+  t11 = 1
+  store(x__v0) = t11
+  jump main__if_end1
+main__else0:
+  t12 = 2
+  store(x__v0) = t12
+main__if_end1:
+  t13 = load(x__v0)
+  return t13
+
+=====================================
+Step 4: IR 优化 (未启用)
+SSA: converting program to SSA
+SSA: converting main to SSA
+SSA: inserting phi functions for main
+SSA: inserted phi functions
+SSA: renaming variables for main
+SSA: renamed 14 variables
+Regalloc: allocating program
+Regalloc: allocating main
+Regalloc: 3 blocks
+Regalloc: liveness analysis done
+Regalloc: interference graph with 14 nodes
+Regalloc: coloring done
+Regalloc: color_map has 14 entries
+  t4 -> a2
+  t14 -> a0
+  t6 -> a0
+  t12 -> a0
+  t8 -> a0
+  t1 -> a0
+  t5 -> a1
+  t3 -> a0
+  t10 -> a0
+  t11 -> a0
+  t9 -> a1
+  t13 -> a0
+  t7 -> a0
+  t2 -> a0
+Step 5: 生成 RISC-V 汇编
+Step 5: 汇编生成完成，长度=962
+.text
+.globl main
+main:
+  addi sp, sp, -76
+  sw ra, 76(sp)
+  li a0, 0
+  sw a0, -8(sp)
+  lw a0, -8(sp)
+  sw a0, -72(sp)
+  li a0, 1
+  sw a0, -12(sp)
+  lw a0, -12(sp)
+  sw a0, -68(sp)
+  li a0, 2
+  sw a0, -16(sp)
+  lw a0, -16(sp)
+  sw a0, -64(sp)
+  lw a0, -68(sp)
+  sw a0, -20(sp)
+  lw a0, -64(sp)
+  sw a0, -24(sp)
+  li a0, 3
+  sw a0, -28(sp)
+  lw a0, -24(sp)
+  mv a1, a0
+  lw a0, -28(sp)
+  mul a0, a1, a0
+  sw a0, -32(sp)
+  lw a0, -20(sp)
+  mv a1, a0
+  lw a0, -32(sp)
+  add a0, a0, a1
+  sw a0, -36(sp)
+  lw a0, -36(sp)
+  sw a0, -60(sp)
+  lw a0, -60(sp)
+  sw a0, -40(sp)
+  li a0, 0
+  sw a0, -44(sp)
+  lw a0, -40(sp)
+  mv a1, a0
+  lw a0, -44(sp)
+  sub a0, a1, a0
+  snez a0, a0
+  sw a0, -48(sp)
+  lw a0, -48(sp)
+  beqz a0, main__else0
+  li a0, 1
+  sw a0, -52(sp)
+  lw a0, -52(sp)
+  sw a0, -72(sp)
+  j main__if_end1
+  li a0, 2
+  sw a0, -56(sp)
+  lw a0, -56(sp)
+  sw a0, -72(sp)
+  lw a0, -72(sp)
+  sw a0, -60(sp)
+  lw ra, 76(sp)
+  addi sp, sp, 76
+  lw a0, -60(sp)
+  ret

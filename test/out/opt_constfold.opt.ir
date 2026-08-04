@@ -1,0 +1,57 @@
+===== COMPILER STARTED =====
+Step 0: 读取输入（从 stdin）
+Input length: 67
+Step 1: 词法/语法分析
+Step 1: 分析完成
+Step 2: 语义分析
+Step 2: 语义分析通过
+Step 3: IR 生成
+Step 3: IR 生成完成，函数数=1
+========== IR (before opt) ==========
+func main():
+  t0 = 2
+  t1 = 3
+  t2 = t0 add t1
+  store(a__v0) = t2
+  t3 = load(a__v0)
+  t4 = 4
+  t5 = t3 mul t4
+  store(b__v1) = t5
+  t6 = load(b__v1)
+  return t6
+
+=====================================
+Step 4: IR 优化 (启用)
+========== IR (after opt) ==========
+func main():
+  t6 = 20
+  return t6
+
+====================================
+SSA: converting program to SSA
+SSA: converting main to SSA
+SSA: inserting phi functions for main
+SSA: inserted phi functions
+SSA: renaming variables for main
+SSA: renamed 1 variables
+Regalloc: allocating program
+Regalloc: allocating main
+Regalloc: 1 blocks
+Regalloc: liveness analysis done
+Regalloc: interference graph with 1 nodes
+Regalloc: coloring done
+Regalloc: color_map has 1 entries
+  t1 -> a0
+Step 5: 生成 RISC-V 汇编
+Step 5: 汇编生成完成，长度=143
+.text
+.globl main
+main:
+  addi sp, sp, -12
+  sw ra, 12(sp)
+  li a0, 20
+  sw a0, -8(sp)
+  lw ra, 12(sp)
+  addi sp, sp, 12
+  lw a0, -8(sp)
+  ret

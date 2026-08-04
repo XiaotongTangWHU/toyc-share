@@ -1,0 +1,6 @@
+int main() {
+    if (0) {
+        int a = 1; // unreachable
+    }
+    return 0;
+}

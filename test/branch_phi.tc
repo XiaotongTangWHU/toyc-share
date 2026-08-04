@@ -1,0 +1,12 @@
+int main() {
+    int x = 0;
+    int a = 1;
+    int b = 2;
+    int cond = a + b * 3;  // 运行时计算的值
+    if (cond != 0) {
+        x = 1;
+    } else {
+        x = 2;
+    }
+    return x;
+}
